@@ -22,15 +22,7 @@ GenRec_BigData_CoreCode/
     └── evaluation.py            # 模块 5：排序指标、配对 t 检验、束宽敏感性与可信性联合审计
 ```
 
-| 代码模块 | 对应综述章节与附录 | 核心实现内容 |
-| :--- | :--- | :--- |
-| `src/data_etl.py` | 第 1.3、2.1、3.1、4.2、5.2 节 | TSV vs Parquet（Snappy / ZSTD）压缩与回读（式 4-6）；3 轮迭代 5-core 过滤；事件时间水位线与延迟反馈归因（式 1-1、表 3-2）；用户级复用（式 3-1）与嵌入表存储缩放（式 3-2、表 5-7/5-8）；严格 Leave-Last-Out 切分 |
-| `src/semantic_indexing.py` | 第 2.5.2、3.2、4.3.1、5.2.3、5.4.1 节；**附录 A-1** | TF-IDF + SVD 内容特征与严格训练期协同 SVD 融合（图 4-2）；`Random-Hash`、`Flat-KMeans`、`RQ-KMeans`、`RQ-VAE-Sem`、`LETTER-RQ-VAE` 五方案对比；经验熵（式 2-2）、碰撞率（式 4-5）、最大桶统计、消歧位与 8 子空间 OPQ |
-| `src/models.py` | 第 2.2、3.3、3.5、4.3 节；**附录 A-3** | `GRU4Rec`、`SASRec`、`TIGERModel`（4-token 自回归语义标识生成）、`RPGParallelModel`（8 头并行预测与单次前向打分）、`DPO`（式 3-11/3-12）与 `GRPO` 偏好对齐损失 |
-| `src/constrained_serving.py` | 第 3.2.4、3.6、5.3 节；**附录 A-2** | `build_trie` 前缀树构建与反查表；支持增量入库与软下架版本隔离的 `CatalogPrefixTrie`（表 3-6）；`TIGER-AR` 与 `TIGER-Trie` 束搜索解码（含式 3-13 合法分支内重归一化开关）；KV-Cache 历史共享显存节省计算（式 3-14） |
-| `src/evaluation.py` | 第 3.7、4.4、5.3、5.4.2、5.6 节 | `Recall@K`、`NDCG@K`、`Coverage@10`、`InvalidRate`、分名次区间命中分解（表 5-12）、GPU 同步 P50/P95 延迟、双侧配对 t 检验、束宽敏感性、异常扰动曝光与效用联合审计（图 3-16）及共享前缀删除邻域审计（图 3-17） |
 
----
 
 ## 2. 环境准备与快速运行
 
