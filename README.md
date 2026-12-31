@@ -34,7 +34,7 @@ GenRec_BigData_CoreCode/
 pip install -r requirements.txt
 ```
 
-### 2.2 模式一：零外部数据一键自检（Demo 模式）
+### 2.2 模式一：快速运行
 
 无需预先下载任何数据集，脚本自动生成包含主题序贯转移与长尾分布的合成电影/图书日志，几十秒内跑通全部五大模块：
 
@@ -48,7 +48,7 @@ python run_benchmark.py --mode demo
 python run_benchmark.py --mode demo --modules etl indexing
 ```
 
-### 2.3 模式二：真实数据集完整复现（Full 模式）
+### 2.3 模式二：完整复现
 
 下载公开学术数据集 [MovieLens-100K](https://grouplens.org/datasets/movielens/100k/)（RecBole 格式：`ml-100k.inter` 与 `ml-100k.item`）及 `Douban-Book`（`douban-book.inter`）后，放入 `data/` 目录或通过命令行指定路径运行：
 
@@ -65,9 +65,7 @@ python run_benchmark.py --mode full \
 
 ## 3. 综述核心实验结论速览
 
-下表摘录自综述第 5 章基于本地 MovieLens-100K（200 名测试用户、3 组随机种子 `{42, 1024, 2026}`）与 Douban-Book 的主要实测结果：
-
-### 3.1 列式存储与稀疏日志清洗（表 4-3、表 5-5 / 5-6）
+### 3.1 列式存储与稀疏日志清洗
 
 | 日志数据集 | 原始规模 | 处理结果 / 压缩体积（TSV -> Parquet-ZSTD） | 回读耗时（TSV -> ZSTD） |
 | :--- | :--- | :--- | :--- |
